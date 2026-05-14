@@ -55,25 +55,7 @@ const projects = [
     title: 'Manajer Display & Instruksi Mesin',
     description: 'Sistem display digital yang menampilkan instruksi operator, blueprint, dan manajemen multi-display langsung di lini produksi.',
     image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80',
-    tags: ['Nuxt', 'Node.js', 'MQTT', 'Docker'],
-    role: 'Fullstack Developer',
-    demoUrl: '#',
-    githubUrl: '#',
-  },
-  {
-    title: 'Manajemen Voucher Reseller',
-    description: 'Platform B2B berperforma tinggi untuk mengelola voucher reseller, pembuatan massal, pelacakan, dan dashboard admin yang lengkap.',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80',
-    tags: ['React', 'Express', 'PostgreSQL', 'Tailwind'],
-    role: 'Fokus Backend',
-    demoUrl: '#',
-    githubUrl: '#',
-  },
-  {
-    title: 'EduLMS - Manajemen Pembelajaran',
-    description: 'Sistem pembelajaran online yang mendukung akses multi-peran (guru, siswa), manajemen kursus, tugas, dan penilaian.',
-    image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&q=80',
-    tags: ['Laravel', 'Vue.js', 'Tailwind CSS'],
+    tags: ['Nuxt', 'Node.js', 'Docker'],
     role: 'Fullstack Developer',
     demoUrl: '#',
     githubUrl: '#',
@@ -98,6 +80,43 @@ const projects = [
       frontend: 'Vue.js, Tailwind CSS',
     },
   },
+  {
+    title: 'Aplikasi Pembayaran Sekolah dengan Payment Gateway',
+    description: 'Solusi pembayaran sekolah online yang memungkinkan orang tua atau wali murid melakukan pembayaran berbagai biaya sekolah langsung dari perangkat mereka. Fitur payment gateway memfasilitasi transaksi yang aman dan efisien melalui berbagai metode pembayaran seperti kartu kredit/debit, transfer bank, e-wallet, atau metode pembayaran digital lainnya.',
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80',
+    tags: ['Laravel', 'Vue.js', 'MySQL'],
+    role: 'Fullstack Developer',
+    demoUrl: null,
+    githubUrl: null,
+  },
+  {
+    title: 'Aplikasi POS Percetakan',
+    description: 'Aplikasi Point of Sale khusus percetakan dengan fitur lengkap untuk mengelola operasional harian. Sudah digunakan secara internal untuk kebutuhan bisnis percetakan.',
+    image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80',
+    tags: ['Laravel', 'Tailwind CSS', 'MySQL'],
+    role: 'Fullstack Developer',
+    demoUrl: null,
+    githubUrl: null,
+    features: [
+      'Cetak Invoice & SPK (Surat Perintah Kerja)',
+      'Manajemen Penggajian Karyawan',
+      'Pencatatan Penjualan & Profit',
+      'Pencatatan Pengeluaran',
+    ],
+    techDetail: {
+      backend: 'Laravel, MySQL',
+      frontend: 'Tailwind CSS',
+    },
+  },
+  {
+    title: 'Duit AI',
+    description: 'Aplikasi pencatatan keuangan pribadi berbasis AI untuk membantu mengelola pemasukan, pengeluaran, dan analisis keuangan secara cerdas.',
+    image: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&q=80',
+    tags: ['React', 'Express', 'PostgreSQL'],
+    role: 'Fullstack Developer',
+    demoUrl: 'https://my-duit-ai-v2.wd1ea4.easypanel.host/',
+    githubUrl: null,
+  },
 ];
 
 export function Portfolio() {
@@ -108,122 +127,85 @@ export function Portfolio() {
         subtitle="Pilihan karya yang mencakup sistem industri, aplikasi web, dan solusi bisnis." 
       />
       
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
         {projects.map((project, idx) => (
           <motion.div
             key={project.title}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: idx * 0.1 }}
-            className={`bg-dark-850 border border-dark-800 p-6 flex flex-col group cursor-pointer hover:border-primary-500/50 transition-all rounded ${'features' in project ? 'md:col-span-2' : ''}`}
+            transition={{ delay: idx * 0.05 }}
+            className="bg-dark-850 border border-dark-800 p-4 flex flex-col group cursor-pointer hover:border-primary-500/50 transition-all rounded"
           >
-            <div className={`${'features' in project ? 'grid md:grid-cols-2 gap-6' : ''}`}>
-              <div>
-                <div className="relative aspect-video overflow-hidden bg-dark-800 mb-4 rounded">
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                    style={{ backgroundImage: `url(${project.image})` }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent transition-opacity group-hover:opacity-0" />
-                  <div className="absolute bottom-2 left-3 text-[10px] bg-primary-500 text-dark-900 px-2 py-0.5 rounded font-bold uppercase tracking-widest">
-                    {project.role}
-                  </div>
-                </div>
-                
-                <h3 className="text-white font-bold text-lg mb-2">{project.title}</h3>
-                <p className="text-dark-500 text-sm mb-4 line-clamp-4">
-                  {project.description}
-                </p>
-                
-                <div className="flex flex-wrap gap-3 mb-4">
-                  {project.tags.map(tag => (
-                    <div 
-                      key={tag} 
-                      className="flex items-center gap-1.5 group/tag"
-                      title={tag}
-                    >
-                      {techIcons[tag] ? (
-                        <img src={techIcons[tag]} alt={tag} className="w-6 h-6" />
-                      ) : (
-                        <span className="text-[10px] px-2 py-1 bg-dark-950 text-dark-400 rounded font-bold tracking-widest">
-                          {tag}
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
+            <div className="relative aspect-[16/10] overflow-hidden bg-dark-800 mb-3 rounded">
+              <div 
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{ backgroundImage: `url(${project.image})` }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent" />
+              <div className="absolute bottom-2 left-2 text-[9px] bg-primary-500 text-dark-900 px-1.5 py-0.5 rounded font-bold uppercase tracking-widest">
+                {project.role}
               </div>
-              
-              {'features' in project && (project as any).features && (
-                <div className="flex flex-col gap-4">
-                  <div>
-                    <h4 className="text-xs uppercase tracking-widest font-bold text-primary-400 mb-3">Fitur Utama</h4>
-                    <ul className="space-y-2">
-                      {(project as any).features.map((feature: string) => (
-                        <li key={feature} className="text-dark-300 text-sm flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary-500 mt-1.5 shrink-0" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  
-                  <div>
-                    <h4 className="text-xs uppercase tracking-widest font-bold text-primary-400 mb-3">Tech Stack</h4>
-                    <div className="space-y-2 text-sm">
-                      <p className="text-dark-300"><span className="text-dark-100 font-medium">Backend:</span> {(project as any).techDetail.backend}</p>
-                      <p className="text-dark-300"><span className="text-dark-100 font-medium">Frontend:</span> {(project as any).techDetail.frontend}</p>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
             
-            <div className="flex items-center gap-4 mt-auto border-t border-dark-800 pt-4">
+            <h3 className="text-white font-bold text-sm mb-1.5 line-clamp-1">{project.title}</h3>
+            <p className="text-dark-500 text-xs mb-3 line-clamp-2 leading-relaxed">
+              {project.description}
+            </p>
+            
+            {'features' in project && (project as any).features && (
+              <ul className="space-y-1 mb-3">
+                {(project as any).features.slice(0, 3).map((feature: string) => (
+                  <li key={feature} className="text-dark-300 text-[11px] flex items-start gap-1.5">
+                    <span className="w-1 h-1 rounded-full bg-primary-500 mt-1.5 shrink-0" />
+                    <span className="line-clamp-1">{feature}</span>
+                  </li>
+                ))}
+                {(project as any).features.length > 3 && (
+                  <li className="text-dark-500 text-[11px] pl-2.5">+{(project as any).features.length - 3} lainnya</li>
+                )}
+              </ul>
+            )}
+            
+            <div className="flex flex-wrap gap-2 mb-3 mt-auto">
+              {project.tags.map(tag => (
+                <div key={tag} title={tag}>
+                  {techIcons[tag] ? (
+                    <img src={techIcons[tag]} alt={tag} className="w-5 h-5" />
+                  ) : (
+                    <span className="text-[9px] px-1.5 py-0.5 bg-dark-950 text-dark-400 rounded font-bold">
+                      {tag}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+            
+            <div className="flex items-center gap-3 border-t border-dark-800 pt-3">
               {project.demoUrl ? (
                 <a 
                   href={project.demoUrl}
-                  className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-widest hover:text-primary-400 transition-colors text-dark-400"
+                  className="flex items-center gap-1.5 text-[9px] uppercase font-bold tracking-widest hover:text-primary-400 transition-colors text-dark-400"
                 >
-                  <ExternalLink className="w-3 h-3" /> Demo Langsung
+                  <ExternalLink className="w-3 h-3" /> Demo
                 </a>
               ) : null}
               {project.githubUrl ? (
                 <a 
                   href={project.githubUrl}
-                  className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-widest hover:text-primary-400 transition-colors text-dark-400"
+                  className="flex items-center gap-1.5 text-[9px] uppercase font-bold tracking-widest hover:text-primary-400 transition-colors text-dark-400"
                 >
-                  <Github className="w-3 h-3" /> Kode Sumber
+                  <Github className="w-3 h-3" /> Kode
                 </a>
               ) : null}
               {!project.demoUrl && !project.githubUrl && (
-                <span className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-widest text-dark-600">
-                  <Lock className="w-3 h-3" /> Proyek Internal
+                <span className="flex items-center gap-1.5 text-[9px] uppercase font-bold tracking-widest text-dark-600">
+                  <Lock className="w-3 h-3" /> Internal
                 </span>
               )}
             </div>
           </motion.div>
         ))}
-      </div>
-
-      <div className="mt-16 bg-dark-850/50 border border-dark-800/50 rounded p-6 grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="text-center">
-          <div className="text-2xl font-bold text-white">50+</div>
-          <div className="text-[10px] text-dark-500 uppercase font-bold tracking-widest mt-1">Proyek</div>
-        </div>
-        <div className="text-center md:border-l md:border-dark-800">
-          <div className="text-2xl font-bold text-white">6+</div>
-          <div className="text-[10px] text-dark-500 uppercase font-bold tracking-widest mt-1">Tahun Pengalaman</div>
-        </div>
-        <div className="text-center border-l md:border-dark-800 border-dark-800/20">
-          <div className="text-2xl font-bold text-white">12</div>
-          <div className="text-[10px] text-dark-500 uppercase font-bold tracking-widest mt-1">Negara</div>
-        </div>
-        <div className="text-center border-l md:border-dark-800 border-dark-800/20">
-          <div className="text-2xl font-bold text-white">100%</div>
-          <div className="text-[10px] text-dark-500 uppercase font-bold tracking-widest mt-1">Uptime</div>
-        </div>
       </div>
     </Section>
   );

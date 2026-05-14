@@ -2,9 +2,14 @@ import { motion } from 'motion/react';
 import { ArrowRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-function TypeWriter({ text, delay = 0, speed = 80, className = '' }: { text: string; delay?: number; speed?: number; className?: string }) {
+function TypeWriter({ texts, delay = 0, speed = 80, pauseDuration = 3000, className = '' }: { texts: string[]; delay?: number; speed?: number; pauseDuration?: number; className?: string }) {
   const [displayed, setDisplayed] = useState('');
   const [started, setStarted] = useState(false);
+  const [textIndex, setTextIndex] = useState(0);
+  const [isTyping, setIsTyping] = useState(true);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const currentText = texts[textIndex];
 
   useEffect(() => {
     const timeout = setTimeout(() => setStarted(true), delay);
@@ -13,18 +18,42 @@ function TypeWriter({ text, delay = 0, speed = 80, className = '' }: { text: str
 
   useEffect(() => {
     if (!started) return;
-    if (displayed.length < text.length) {
-      const timeout = setTimeout(() => {
-        setDisplayed(text.slice(0, displayed.length + 1));
-      }, speed);
-      return () => clearTimeout(timeout);
+
+    if (isTyping && !isDeleting) {
+      if (displayed.length < currentText.length) {
+        const timeout = setTimeout(() => {
+          setDisplayed(currentText.slice(0, displayed.length + 1));
+        }, speed);
+        return () => clearTimeout(timeout);
+      } else {
+        // Selesai mengetik, jeda lalu mulai hapus
+        const timeout = setTimeout(() => {
+          setIsDeleting(true);
+          setIsTyping(false);
+        }, pauseDuration);
+        return () => clearTimeout(timeout);
+      }
     }
-  }, [started, displayed, text, speed]);
+
+    if (isDeleting) {
+      if (displayed.length > 0) {
+        const timeout = setTimeout(() => {
+          setDisplayed(displayed.slice(0, -1));
+        }, speed / 2);
+        return () => clearTimeout(timeout);
+      } else {
+        // Selesai menghapus, pindah ke teks berikutnya
+        setIsDeleting(false);
+        setIsTyping(true);
+        setTextIndex((prev) => (prev + 1) % texts.length);
+      }
+    }
+  }, [started, displayed, currentText, isTyping, isDeleting, speed, pauseDuration, texts]);
 
   return (
     <span className={className}>
       {displayed}
-      {started && displayed.length < text.length && (
+      {started && (
         <span className="inline-block w-[3px] h-[0.85em] bg-primary-400 ml-1 animate-pulse align-middle" />
       )}
     </span>
@@ -53,12 +82,11 @@ export function Hero() {
             </div>
             
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-none mb-6">
-              <TypeWriter text="Software" delay={400} speed={100} />
-              <br />
               <TypeWriter 
-                text="Engineer." 
-                delay={1300} 
-                speed={100} 
+                texts={['Software Engineer.', 'Fullstack Developer.', 'Problem Solver.']} 
+                delay={400} 
+                speed={80} 
+                pauseDuration={3000}
                 className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-blue-500" 
               />
             </h1>
@@ -85,9 +113,9 @@ export function Hero() {
             </div>
             
             <div className="flex items-center justify-center md:justify-start gap-6 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-              <SocialLink href="https://github.com" icon={Github} label="GitHub" />
-              <SocialLink href="https://linkedin.com" icon={Linkedin} label="LinkedIn" />
-              <SocialLink href="mailto:hello@jumarno.dev" icon={Mail} label="Email" />
+              <SocialLink href="https://gitlab.com/jumarnow" icon={Github} label="GitLab" />
+              <SocialLink href="https://linkedin.com/in/jumarno" icon={Linkedin} label="LinkedIn" />
+              <SocialLink href="mailto:jumarno.mwb@gmail.com" icon={Mail} label="Email" />
             </div>
           </motion.div>
           

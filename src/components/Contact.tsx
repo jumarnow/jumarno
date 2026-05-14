@@ -1,23 +1,16 @@
 import { Section, SectionTitle } from './Section';
 import { motion } from 'motion/react';
-import { Mail, MessageSquare, Send } from 'lucide-react';
+import { Gitlab, Linkedin, Mail, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 
 export function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    // Simulasi panggilan API
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setSubmitted(false), 3000);
-    }, 1500);
+    const text = `Halo Jumarno, saya ${formData.name} (${formData.email}).%0A%0A${formData.message}`;
+    window.open(`https://wa.me/6285886876254?text=${encodeURIComponent(formData.name ? text : '')}`, '_blank');
+    setFormData({ name: '', email: '', message: '' });
   };
 
   return (
@@ -30,18 +23,36 @@ export function Contact() {
             className="mb-8"
           />
           
-          <div className="space-y-6 mt-12">
+          <div className="space-y-4 mt-12">
+            <ContactMethod 
+              icon={Phone} 
+              title="Telepon" 
+              value="0858 8687 6254" 
+              href="tel:085886876254" 
+            />
             <ContactMethod 
               icon={Mail} 
               title="Email" 
-              value="hello@jumarno.dev" 
-              href="mailto:hello@jumarno.dev" 
+              value="jumarno.mwb@gmail.com" 
+              href="mailto:jumarno.mwb@gmail.com" 
             />
             <ContactMethod 
-              icon={MessageSquare} 
-              title="WhatsApp" 
-              value="+62 812 3456 7890" 
-              href="https://wa.me/6281234567890" 
+              icon={MapPin} 
+              title="Lokasi" 
+              value="Demak, Jawa Tengah" 
+              href="#" 
+            />
+            <ContactMethod 
+              icon={Linkedin} 
+              title="LinkedIn" 
+              value="linkedin.com/in/jumarno" 
+              href="https://linkedin.com/in/jumarno" 
+            />
+            <ContactMethod 
+              icon={Gitlab} 
+              title="GitLab" 
+              value="gitlab.com/jumarnow" 
+              href="https://gitlab.com/jumarnow" 
             />
           </div>
         </div>
@@ -94,18 +105,9 @@ export function Contact() {
             
             <button
               type="submit"
-              disabled={isSubmitting || submitted}
-              className="w-full flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-500 disabled:bg-dark-800 disabled:text-dark-400 text-white rounded-lg px-6 py-4 font-medium transition-colors"
+              className="w-full flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-500 text-white rounded-lg px-6 py-4 font-medium transition-colors"
             >
-              {isSubmitting ? (
-                <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              ) : submitted ? (
-                'Pesan Terkirim!'
-              ) : (
-                <>
-                  <Send className="w-4 h-4" /> Kirim Pesan
-                </>
-              )}
+              <Send className="w-4 h-4" /> Kirim Pesan via WhatsApp
             </button>
           </form>
         </motion.div>

@@ -1,28 +1,30 @@
 import { Section, SectionTitle } from './Section';
 import { motion } from 'motion/react';
-import { Briefcase, GraduationCap } from 'lucide-react';
+import { Award, Briefcase, GraduationCap } from 'lucide-react';
 
 const experiences = [
   {
-    year: '2023 - Sekarang',
-    role: 'Senior Fullstack Developer',
-    company: 'Tech Manufacturing Solution',
-    description: 'Memimpin pengembangan sistem monitoring industri dan platform MES. Merancang arsitektur komunikasi WebSocket real-time antara mesin lini pabrik dan dashboard terpusat. Membimbing tim developer junior.',
-    tech: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker'],
-  },
-  {
-    year: '2020 - 2023',
+    year: '2021 - Sekarang',
     role: 'Fullstack Developer',
-    company: 'Digital Solutions Agency',
-    description: 'Mengembangkan aplikasi web skalabel, platform e-commerce, dan alat manajemen internal untuk berbagai klien. Menangani pengembangan end-to-end, deployment, dan pemeliharaan server.',
-    tech: ['Laravel', 'Vue.js', 'MySQL', 'Nginx'],
+    type: 'Fulltime',
+    company: 'PT Socha Inti Informatika',
+    tasks: [
+      'Merancang dan mengimplementasikan database',
+      'Membangun server dan API',
+      'Melakukan pemeliharaan dan debugging',
+      'Membangun tampilan yang menarik dan responsive',
+    ],
   },
   {
-    year: '2018 - 2020',
-    role: 'Freelance Web Developer',
-    company: 'Pekerja Lepas',
-    description: 'Membangun website kustom dan landing page untuk UKM. Mengkustomisasi tema WordPress dan mengembangkan plugin khusus. Mengelola komunikasi klien dan timeline proyek.',
-    tech: ['PHP', 'HTML/CSS', 'JavaScript', 'WordPress'],
+    year: '2018',
+    role: 'IT Programmer',
+    type: 'Internship',
+    company: 'CV Omah Coding',
+    tasks: [
+      'Merancang dan membuat aplikasi berbasis web',
+      'Melakukan pemeliharaan dan debugging',
+      'Membangun tampilan yang menarik dan responsive',
+    ],
   },
 ];
 
@@ -69,25 +71,20 @@ export function Experience() {
               <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
                 <h3 className="text-2xl font-bold text-white">{exp.role}</h3>
                 <span className="hidden md:block text-dark-500">•</span>
-                <span className="text-primary-400 font-mono">{exp.company}</span>
+                <span className="text-xs px-2 py-0.5 rounded bg-primary-500/10 text-primary-400 font-medium border border-primary-500/20">{exp.type}</span>
               </div>
               
-              <div className="text-dark-400 font-mono text-sm mb-4">{exp.year}</div>
+              <span className="text-primary-400 font-mono text-sm">{exp.company}</span>
+              <div className="text-dark-400 font-mono text-sm mt-1 mb-4">{exp.year}</div>
               
-              <p className="text-dark-200 leading-relaxed mb-6 max-w-3xl">
-                {exp.description}
-              </p>
-              
-              <div className="flex flex-wrap gap-2">
-                {exp.tech.map(tech => (
-                  <span 
-                    key={tech} 
-                    className="px-3 py-1 bg-dark-800/50 text-dark-300 text-xs font-medium rounded-md border border-dark-700/50"
-                  >
-                    {tech}
-                  </span>
+              <ul className="space-y-2 max-w-3xl">
+                {exp.tasks.map((task, i) => (
+                  <li key={i} className="text-dark-200 text-sm flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary-500 mt-1.5 shrink-0" />
+                    {task}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </motion.div>
           ))}
         </div>
@@ -126,6 +123,30 @@ export function Experience() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </div>
+      {/* Penghargaan */}
+      <div className="mt-20">
+        <SectionTitle 
+          title="Penghargaan" 
+        />
+        
+        <div className="relative">
+          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-dark-800 ml-[15px] md:ml-0" />
+          
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="relative pl-12 md:pl-24"
+          >
+            <div className="absolute left-0 md:left-8 ml-[-1px] md:ml-[-17px] top-1 w-8 h-8 rounded-full bg-dark-900 border-2 border-primary-500 flex items-center justify-center shadow-[0_0_0_4px_var(--color-dark-950)]">
+              <Award className="w-4 h-4 text-primary-400" />
+            </div>
+            
+            <h3 className="text-xl font-bold text-white mb-2">Pemenang IDCamp Developer Challenge 2022</h3>
+            <p className="text-dark-300 text-sm leading-relaxed">Pulih Lebih Cepat dan Bangkit Lebih Kuat bersama Teknologi</p>
+          </motion.div>
         </div>
       </div>
     </Section>
