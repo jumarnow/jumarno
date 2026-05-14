@@ -1,0 +1,134 @@
+import { Section, SectionTitle } from './Section';
+import { motion } from 'motion/react';
+import { Mail, MessageSquare, Send } from 'lucide-react';
+import { FormEvent, useState } from 'react';
+
+export function Contact() {
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Simulasi panggilan API
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setSubmitted(true);
+      setFormData({ name: '', email: '', message: '' });
+      setTimeout(() => setSubmitted(false), 3000);
+    }, 1500);
+  };
+
+  return (
+    <Section id="contact" className="bg-dark-900/50">
+      <div className="grid lg:grid-cols-2 gap-16">
+        <div>
+          <SectionTitle 
+            title="Mari Terhubung" 
+            subtitle="Punya proyek yang ingin didiskusikan, atau ingin membahas otomasi industri? Saya selalu terbuka untuk peluang baru." 
+            className="mb-8"
+          />
+          
+          <div className="space-y-6 mt-12">
+            <ContactMethod 
+              icon={Mail} 
+              title="Email" 
+              value="hello@jumarno.dev" 
+              href="mailto:hello@jumarno.dev" 
+            />
+            <ContactMethod 
+              icon={MessageSquare} 
+              title="WhatsApp" 
+              value="+62 812 3456 7890" 
+              href="https://wa.me/6281234567890" 
+            />
+          </div>
+        </div>
+        
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="bg-dark-950 p-8 rounded-2xl border border-dark-800 shadow-xl"
+        >
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div>
+              <label htmlFor="name" className="block text-sm font-medium text-dark-300 mb-2">Nama</label>
+              <input
+                type="text"
+                id="name"
+                required
+                value={formData.name}
+                onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white placeholder:text-dark-500 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors"
+                placeholder="Nama Anda"
+              />
+            </div>
+            
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-dark-300 mb-2">Email</label>
+              <input
+                type="email"
+                id="email"
+                required
+                value={formData.email}
+                onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+                className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white placeholder:text-dark-500 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors"
+                placeholder="email@contoh.com"
+              />
+            </div>
+            
+            <div>
+              <label htmlFor="message" className="block text-sm font-medium text-dark-300 mb-2">Pesan</label>
+              <textarea
+                id="message"
+                required
+                rows={5}
+                value={formData.message}
+                onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
+                className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white placeholder:text-dark-500 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-colors resize-none"
+                placeholder="Ceritakan tentang proyek Anda..."
+              />
+            </div>
+            
+            <button
+              type="submit"
+              disabled={isSubmitting || submitted}
+              className="w-full flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-500 disabled:bg-dark-800 disabled:text-dark-400 text-white rounded-lg px-6 py-4 font-medium transition-colors"
+            >
+              {isSubmitting ? (
+                <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ) : submitted ? (
+                'Pesan Terkirim!'
+              ) : (
+                <>
+                  <Send className="w-4 h-4" /> Kirim Pesan
+                </>
+              )}
+            </button>
+          </form>
+        </motion.div>
+      </div>
+    </Section>
+  );
+}
+
+function ContactMethod({ icon: Icon, title, value, href }: { icon: any; title: string; value: string; href: string }) {
+  return (
+    <a 
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-4 p-4 rounded-xl bg-dark-800/50 border border-dark-700/50 hover:border-primary-500/50 transition-colors group"
+    >
+      <div className="w-12 h-12 bg-dark-900 rounded-lg flex items-center justify-center text-primary-400 group-hover:scale-110 transition-transform">
+        <Icon className="w-6 h-6" />
+      </div>
+      <div>
+        <h4 className="text-sm text-dark-400 font-medium mb-1">{title}</h4>
+        <p className="text-white font-medium">{value}</p>
+      </div>
+    </a>
+  );
+}
