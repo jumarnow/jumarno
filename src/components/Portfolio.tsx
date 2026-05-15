@@ -26,7 +26,7 @@ const projects = [
   {
     title: 'ERP System - Akuntansi & RBAC',
     description: 'Sistem ERP dengan fokus pada Akuntansi (Chart of Accounts, Jurnal, Buku Besar, Neraca Saldo), Manajemen Hak Akses (Users, Roles, Permissions, Scopes), dan Master Data. Arsitektur terpisah /be (API Backend) dan /fe (SPA Frontend).',
-    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80',
+    image: '/assets/erp_system.png',
     tags: ['Laravel 12', 'Vue.js 3', 'TypeScript', 'Tailwind CSS v4', 'Pinia', 'Sanctum'],
     role: 'Fullstack Developer',
     demoUrl: null,
@@ -45,7 +45,7 @@ const projects = [
   {
     title: 'Manufacturing Execution System (MES)',
     description: 'Sistem komprehensif untuk monitoring produksi, melacak output mesin, dan menyediakan dashboard real-time untuk manajer lantai produksi.',
-    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80',
+    image: '/assets/mes.png',
     tags: ['Vue.js', 'Laravel', 'MySQL', 'WebSocket'],
     role: 'Fullstack Developer',
     demoUrl: null,
@@ -54,8 +54,8 @@ const projects = [
   {
     title: 'Manajer Display & Instruksi Mesin',
     description: 'Sistem display digital yang menampilkan instruksi operator, blueprint, dan manajemen multi-display langsung di lini produksi.',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80',
-    tags: ['Nuxt', 'Node.js', 'Docker'],
+    image: '/assets/display.png',
+    tags: ['Vue.js', 'Laravel', 'MySQL', 'WebSocket'],
     role: 'Fullstack Developer',
     demoUrl: '#',
     githubUrl: '#',
@@ -83,7 +83,7 @@ const projects = [
   {
     title: 'Aplikasi Pembayaran Sekolah dengan Payment Gateway',
     description: 'Solusi pembayaran sekolah online yang memungkinkan orang tua atau wali murid melakukan pembayaran berbagai biaya sekolah langsung dari perangkat mereka. Fitur payment gateway memfasilitasi transaksi yang aman dan efisien melalui berbagai metode pembayaran seperti kartu kredit/debit, transfer bank, e-wallet, atau metode pembayaran digital lainnya.',
-    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80',
+    image: '/assets/edupay.png',
     tags: ['Laravel', 'Vue.js', 'MySQL'],
     role: 'Fullstack Developer',
     demoUrl: null,
@@ -92,7 +92,7 @@ const projects = [
   {
     title: 'Aplikasi POS Percetakan',
     description: 'Aplikasi Point of Sale khusus percetakan dengan fitur lengkap untuk mengelola operasional harian. Sudah digunakan secara internal untuk kebutuhan bisnis percetakan.',
-    image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80',
+    image: '/assets/pos.png',
     tags: ['Laravel', 'Tailwind CSS', 'MySQL'],
     role: 'Fullstack Developer',
     demoUrl: null,
@@ -111,7 +111,7 @@ const projects = [
   {
     title: 'Duit AI',
     description: 'Aplikasi pencatatan keuangan pribadi berbasis AI untuk membantu mengelola pemasukan, pengeluaran, dan analisis keuangan secara cerdas.',
-    image: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&q=80',
+    image: '/assets/duit_ai.png',
     tags: ['React', 'Express', 'PostgreSQL'],
     role: 'Fullstack Developer',
     demoUrl: 'https://my-duit-ai-v2.wd1ea4.easypanel.host/',
