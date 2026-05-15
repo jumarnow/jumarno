@@ -48,8 +48,6 @@ const projects = [
     image: '/assets/mes.png',
     tags: ['Vue.js', 'Laravel', 'MySQL', 'WebSocket'],
     role: 'Fullstack Developer',
-    demoUrl: null,
-    githubUrl: null,
   },
   {
     title: 'Manajer Display & Instruksi Mesin',
@@ -57,8 +55,6 @@ const projects = [
     image: '/assets/display.png',
     tags: ['Vue.js', 'Laravel', 'MySQL', 'WebSocket'],
     role: 'Fullstack Developer',
-    demoUrl: '#',
-    githubUrl: '#',
   },
   {
     title: 'AI Asisten Guru - SaaS Kependidikan',
