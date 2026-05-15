@@ -138,9 +138,10 @@ export function Portfolio() {
             className="bg-dark-850 border border-dark-800 p-4 flex flex-col group cursor-pointer hover:border-primary-500/50 transition-all rounded"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-dark-800 mb-3 rounded">
-              <div 
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                style={{ backgroundImage: `url(${project.image})` }}
+              <img 
+                src={project.image}
+                alt={project.title}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent" />
               <div className="absolute bottom-2 left-2 text-[9px] bg-primary-500 text-dark-900 px-1.5 py-0.5 rounded font-bold uppercase tracking-widest">

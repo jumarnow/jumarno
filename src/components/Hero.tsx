@@ -104,7 +104,8 @@ export function Hero() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
               <a
-                href="#contact"
+                href="/assets/cv.pdf"
+                download
                 className="bg-dark-800 text-white px-8 py-3 rounded font-bold uppercase text-xs tracking-widest hover:bg-dark-700 transition-all w-full sm:w-auto flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
